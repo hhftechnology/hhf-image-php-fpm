@@ -1,0 +1,27 @@
+{
+  "central_commit": "538034e82b3e8ef486140c2fd46c5cf7c486e347",
+  "staged_recipe_metadata_sha256": "062e9d099403eb5de848df39205421b44e49750f1768467bb7c934f33b2fb310",
+  "recipe_payload_sha256": {
+    "Dockerfile": "3431cdfb3ef2bf9998824287ca933e53e00f61fd67b39b142f87703746d8152a",
+    "docs/licenses/packaging-LICENSE": "0a3ffdfc4f368b76ae1140b5fbe2f2f69ee76ee00a3024e8a09ca9b2e265186f",
+    "docs/licenses/runtime-LICENSE": "76000691f0de039d3080fe8226131f5c4bb29e8996c1de96b94823fad0499fbd",
+    "docs/package-provenance.json": "9f360503351aba4db1334572b8102dda8f680c1c5345771687a04d8f38aac383",
+    "hhf-fpm.conf": "80d396414cedce917854ef60b279ea36b1fbec7567be98f3db8d8590d7f3966c",
+    "hhf-security.ini": "435ed881266372fe5cf7db10d11e631af617e53d5496e34171d1ff114eb5d47a",
+    "tests/smoke.sh": "4f4fe3a90ed853ec5d556648eb3f14ff9eb071bbe1c042c2e84aff2213b4e6d9"
+  },
+  "copied_payload_sha256": {
+    "Dockerfile": "3431cdfb3ef2bf9998824287ca933e53e00f61fd67b39b142f87703746d8152a",
+    "docs/licenses/packaging-LICENSE": "0a3ffdfc4f368b76ae1140b5fbe2f2f69ee76ee00a3024e8a09ca9b2e265186f",
+    "docs/licenses/runtime-LICENSE": "76000691f0de039d3080fe8226131f5c4bb29e8996c1de96b94823fad0499fbd",
+    "docs/package-provenance.json": "9f360503351aba4db1334572b8102dda8f680c1c5345771687a04d8f38aac383",
+    "hhf-fpm.conf": "80d396414cedce917854ef60b279ea36b1fbec7567be98f3db8d8590d7f3966c",
+    "hhf-security.ini": "435ed881266372fe5cf7db10d11e631af617e53d5496e34171d1ff114eb5d47a",
+    "tests/smoke.sh": "4f4fe3a90ed853ec5d556648eb3f14ff9eb071bbe1c042c2e84aff2213b4e6d9"
+  },
+  "normalized": [
+    "recipe.json CRLF to LF; all catalogued recipe payload bytes unchanged"
+  ],
+  "copied_recipe_metadata_sha256": "d1ca300fd8db36ceba84d74db5d153041e7c600749971562cbfe1167ffe28096",
+  "publishable": false
+}
