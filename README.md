@@ -8,13 +8,13 @@ Rootless PHP FastCGI process derived from the official Alpine\-based OCI artifac
 **Source recipe only. No published HHF image is claimed by this documentation.**
 
 Test results below apply only to the reviewed recipe commit, not to a later build or release.
-Reviewed recipe: [`f8ec0d61ca5c4051836be4fc679eb550f8d2593e`](https://github.com/hhftechnology/hhf-image-php-fpm/tree/f8ec0d61ca5c4051836be4fc679eb550f8d2593e).
+Reviewed recipe: [`ecdc16fd5904d26fca2ebb8ef83af3c8d67c0bcb`](https://github.com/hhftechnology/hhf-image-php-fpm/tree/ecdc16fd5904d26fca2ebb8ef83af3c8d67c0bcb).
 
 ## Provenance and license
 
-- Official source: <https://github.com/php/php-src>
+- Upstream source repository: <https://github.com/php/php-src>
 - Source revision: `0d720c4cbf659b2b50c996c7d0557752ff376815`
-- Source digest: `sha256:c4b07d9447585a52c9a8436ef86b416be68c9ba69cc6cfc174ad5a274be76499`
+- Base image OCI digest: `sha256:c4b07d9447585a52c9a8436ef86b416be68c9ba69cc6cfc174ad5a274be76499`
 - Build foundation: official\-base\-derived
 - License and redistribution: HHF independently authored recipe; publication license selection pending\. Official packaging MIT; php\-src 8\.6\.1 root BSD\-3\-Clause at 0d720c4cbf659b2b50c996c7d0557752ff376815\. PHP bundled extension and exact Alpine package source/notices pending\. Known Alpine vulnerability findings are separate release holds until exact image scan and remediation prove clearance\.
 - Retain all applicable copyright, license and notice files. Public recipe source does not itself authorize binary redistribution.
@@ -27,19 +27,27 @@ Reviewed recipe: [`f8ec0d61ca5c4051836be4fc679eb550f8d2593e`](https://github.com
 
 ## Local build and test
 
-Use a native machine matching the selected platform and check out the exact reviewed recipe commit above. These commands build/test a local candidate; they do not publish it.
+Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
+
+```sh
+git worktree add --detach ../hhf-image-php-fpm-reviewed ecdc16fd5904d26fca2ebb8ef83af3c8d67c0bcb
+```
 
 **default:**
 
 ```sh
-docker build -f Dockerfile -t hhf-local/php-fpm:candidate .
-sh tests/smoke.sh hhf-local/php-fpm:candidate
+(
+  cd ../hhf-image-php-fpm-reviewed
+  docker build -f Dockerfile -t hhf-local/php-fpm:candidate .
+  sh tests/smoke.sh hhf-local/php-fpm:candidate
+)
 ```
 
 ## Verification evidence
 
-- **PASS** — Staged native AMD64 runtime smoke: Exact staged Dockerfile and smoke script passed locally on Linux AMD64: UID:GID 1000:1000, valid FPM configuration, actual FastCGI request/response via /tmp/php\-fpm\.sock, no TCP 9000 listener, clean shutdown with read\-only root and temporary /tmp\. Hosted acceptance pending\.
-- **PENDING** — Hosted native runtime and exact\-image security scan: No current hosted receipt yet; image publication remains held on licensing, native proof, strict scans, signing and registry gates\.
+- **PASS** — [Hosted exact native runtime smoke](https://github.com/hhftechnology/hhf-image-php-fpm/actions/runs/52935395488): Exact recipe ecdc16fd5904d26fca2ebb8ef83af3c8d67c0bcb, 31 December 2026; Both native runs verified actual FastCGI Unix\-socket request/response, rootless identity, no TCP 9000 listener, configuration and clean graceful shutdown\.
+- **HOLD** — [Exact\-image security gate](https://github.com/hhftechnology/hhf-image-php-fpm/actions/runs/52935395488): Exact recipe ecdc16fd5904d26fca2ebb8ef83af3c8d67c0bcb, 31 December 2026; Both exact\-image scans failed high gate: AMD64 17 High/21 Medium; ARM64 18 High/21 Medium\. Eight unique High CVEs; Alpine secdb corroborates SQLite and BusyBox fixes for six, while CVE\-2026\-157324 and CVE\-2026\-120664 have no listed v3\.25 stable fix\.
+- **HOLD** — Source and release gate: No source archive checksum or independent source build is asserted; base OCI digest and exact source revision are provenance references\. Corresponding source, recipe licensing, notices and all publication gates remain unverified\.
 
 ## Runtime interface
 
